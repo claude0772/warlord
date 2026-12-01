@@ -32,14 +32,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------- buttons ---------- */
-.btn, .paypal {
+.btn, .quote-btn {
   display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 34px;
   background: var(--accent); color: var(--accent-ink); font: italic 600 18px/1 var(--font); text-decoration: none; border: 0; cursor: pointer;
   clip-path: polygon(var(--cut) 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%);
   transition: filter .15s ease-out, transform .12s ease-out;
 }
-.btn:hover, .paypal:hover { filter: brightness(1.08); }
-.btn:active, .paypal:active { transform: scale(.97); }
+.btn:hover, .quote-btn:hover { filter: brightness(1.08); }
+.btn:active, .quote-btn:active { transform: scale(.97); }
 .link { font-weight: 500; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .link:hover { color: var(--accent); }
 
@@ -124,6 +124,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .cform textarea { resize: vertical; min-height: 140px; }
 .cform .btn { justify-self: start; margin-top: 6px; }
 .hp { position: absolute; left: -9999px; }
+.cform .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: end; }
+.quote { background: var(--black); border-top: 1px solid var(--rule); scroll-margin-top: 66px; }
+.quote .cform input, .quote .cform select, .quote .cform textarea { background: var(--earth); }
+.quote .cform textarea { min-height: 110px; }
 
 /* ---------- product page ---------- */
 .pdp-top { display: grid; gap: 26px; padding-block: 22px 50px; }
@@ -143,7 +147,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .buy .kind { color: var(--dust); }
 .buy h1 { font-size: clamp(38px, 9.4vw, 66px); margin-top: 6px; }
 .buy .tag { margin-top: 14px; font-size: 18px; color: var(--dust); }
-.buy .paypal { margin-top: 22px; width: 100%; min-height: 60px; font-size: 20px; }
+.buy .quote-btn { margin-top: 22px; width: 100%; min-height: 60px; font-size: 20px; }
 .buy .ship { margin-top: 18px; color: var(--dust); font-size: 16px; }
 .buy .ship + .ship { margin-top: 10px; }
 .buy .ship a { color: var(--bone); }
@@ -186,7 +190,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .buybar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: rgba(0, 0, 0, .94); border-top: 1px solid var(--rule); padding: 10px 20px calc(10px + env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: space-between; gap: 14px; }
 .buybar[hidden] { display: none; }
 .buybar .price { font-size: 26px; }
-.buybar .paypal { min-height: 48px; padding: 0 22px; font-size: 16px; }
+.buybar .quote-btn { min-height: 48px; padding: 0 22px; font-size: 16px; }
 body.has-buybar { padding-bottom: 76px; }
 
 /* ---------- thanks ---------- */

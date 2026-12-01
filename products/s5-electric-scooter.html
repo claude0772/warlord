@@ -39,7 +39,7 @@
     <h1 class="display">Warlord S5 Folding Electric Scooter</h1>
     <p class="tag">250W motor, 36V 280Wh battery, up to 18 miles, folds in seconds</p>
     <p class="price-row"><span class="price big">$300</span><small>Shipping to the contiguous US included</small></p>
-    <a class="paypal" href="#paypal-link-pending" data-product="s5-electric-scooter" data-price="300">Buy with PayPal</a>
+    <a class="quote-btn" href="#quote">Request a quote</a>
     <p class="ship">Free shipping to the contiguous US is included in the price. We will email you the delivery timing after you order.</p>
     <p class="ship">Dealer or wholesale inquiries: <a href="../index.html#contact">contact us</a>.</p>
   </div>
@@ -52,6 +52,21 @@
   <div class="specs"><h2 class="display">Specifications</h2><table><tr><th>Motor</th><td>250W rated, 500W peak hub motor</td></tr><tr><th>Battery</th><td>36V lithium, 280Wh, with battery management system</td></tr><tr><th>Top speed</th><td>12 mph (20 km/h)</td></tr><tr><th>Range</th><td>Up to 18 miles (30 km) in average conditions</td></tr><tr><th>Charge time</th><td>About 5 hours</td></tr><tr><th>Hill climbing</th><td>Up to 14% grade</td></tr><tr><th>Tires</th><td>8.5 in</td></tr><tr><th>Brakes</th><td>Rear disc brake plus electronic brake</td></tr><tr><th>Lights</th><td>Headlight and brake light</td></tr><tr><th>Max load</th><td>220 lbs (100 kg)</td></tr><tr><th>Rider height</th><td>3 ft 11 in to 6 ft 6 in</td></tr><tr><th>Rider age</th><td>16 and up</td></tr><tr><th>Folded size</th><td>41.7 x 16.5 x 18.9 in</td></tr><tr><th>Weight</th><td>About 27.6 lbs (12.5 kg)</td></tr><tr><th>Water resistance</th><td>IP44 splash resistant, do not ride through puddles</td></tr><tr><th>Safety testing</th><td>Tested to ANSI/CAN/UL 2272 by a third-party lab</td></tr></table></div>
 </div></section>
 
+<section id="quote" class="contact quote"><div class="wrap">
+  <div><h2 class="display">Request a quote</h2>
+  <p class="intro">Tell us how many you need and where they are going. We will reply by email within one business day, or write to <a href="mailto:sales@warlordelectric.com">sales@warlordelectric.com</a>.</p></div>
+  <form class="cform" name="quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="../thanks.html">
+    <input type="hidden" name="form-name" value="quote"><input type="hidden" name="subject" data-remove-prefix value="Quote request from warlordelectric.com"><p class="hp"><label>Leave empty <input name="bot-field"></label></p>
+    <label>Name<input name="name" autocomplete="name" required></label>
+    <label>Email<input type="email" name="email" autocomplete="email" required></label>
+    <label>Product<select name="product"><option>Warlord G1 Electric Dirt Bike</option><option selected>Warlord S5 Folding Electric Scooter</option></select></label>
+    <div class="pair"><label>Quantity<input type="number" name="quantity" min="1" step="1" value="1" inputmode="numeric" required></label>
+    <label>State or ZIP code<input name="location" autocomplete="postal-code" required></label></div>
+    <label>Message (optional)<textarea name="message" rows="4"></textarea></label>
+    <button class="btn" type="submit">Send quote request</button>
+  </form>
+</div></section>
+
 <section class="next"><div class="wrap">
   <h2 class="display">Also from Warlord</h2>
   <div class="rides"><a class="ride g1" href="../products/g1-electric-dirt-bike.html">
@@ -60,7 +75,7 @@
       <p class="ride-foot"><span class="price">$1,500</span><span class="link">See the G1</span></p></div></a></div>
 </div></section>
 </main>
-<div class="buybar"><span class="price">$300</span><a class="paypal" href="#paypal-link-pending" data-product="s5-electric-scooter" data-price="300">Buy with PayPal</a></div>
+<div class="buybar"><span class="price">$300</span><a class="quote-btn" href="#quote">Request a quote</a></div>
 <footer class="foot"><div class="wrap">
   <a class="logo" href="../index.html"><img src="../images/logo-wee-white.png" alt="Warlord Electric" width="800" height="391" loading="lazy"></a>
   <nav aria-label="Footer"><a href="../products/g1-electric-dirt-bike.html">G1 electric dirt bike</a><a href="../products/s5-electric-scooter.html">S5 folding scooter</a><a href="../index.html#contact">Contact</a><a href="mailto:sales@warlordelectric.com">sales@warlordelectric.com</a></nav>
@@ -115,10 +130,14 @@
     if (es[0].isIntersecting) { var p = clip.play(); if (p && p.catch) p.catch(function () {}); } else clip.pause();
   }, { threshold: .25 }).observe(clip);
 
-  var bar = document.querySelector('.buybar'), cta = document.querySelector('.buy .paypal');
+  /* phone: the bar appears once the main button has scrolled away, and steps aside at the form */
+  var bar = document.querySelector('.buybar'), cta = document.querySelector('.buy .quote-btn'), quote = document.getElementById('quote');
   if (bar && cta && io) {
+    var past = false, atForm = false;
+    var sync = function () { bar.hidden = !past || atForm; };
     bar.hidden = true;
-    new IntersectionObserver(function (es) { bar.hidden = es[0].isIntersecting || es[0].boundingClientRect.top > 0; }).observe(cta);
+    new IntersectionObserver(function (es) { past = !es[0].isIntersecting && es[0].boundingClientRect.top <= 0; sync(); }).observe(cta);
+    if (quote) new IntersectionObserver(function (es) { atForm = es[0].isIntersecting; sync(); }, { threshold: .12 }).observe(quote);
   }
 })();
 </script>
