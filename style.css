@@ -297,6 +297,18 @@ body.has-buybar { padding-bottom: 76px; }
   .compare th, .compare td { font-size: 15px; padding-right: 10px; }
 }
 
+/* ---------- policy pages ---------- */
+.policy { padding-block: 120px 80px; max-width: 760px; }
+.policy h1 { font-size: clamp(40px, 9vw, 72px); }
+.policy .lead { margin-top: 18px; font-size: 20px; font-weight: 400; }
+.policy h2 { margin-top: 38px; font-weight: 600; font-style: italic; font-size: 22px; }
+.policy p, .policy ul { margin-top: 10px; color: var(--dust); }
+.policy .lead { color: var(--bone); }
+.policy li { padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.policy a { color: var(--bone); }
+.policy .more { margin-top: 38px; }
+.ship a { color: var(--bone); }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
