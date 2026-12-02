@@ -207,6 +207,8 @@ body.has-buybar { padding-bottom: 76px; }
 .foot nav a { font-weight: 500; text-decoration: none; }
 .foot nav a:hover { color: var(--accent); }
 .foot .safety { color: var(--dust); font-size: 15px; max-width: 46em; }
+.foot .addr { color: var(--dust); font-size: 15px; }
+.dealer span { flex: 1 1 22em; color: var(--dust); font-size: 17px; }
 
 /* ---------- one sequence: whichever ride takes the stage rolls in ---------- */
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
@@ -268,7 +270,7 @@ body.has-buybar { padding-bottom: 76px; }
   body.has-buybar { padding-bottom: 0; }
   .foot .wrap { grid-template-columns: auto 1fr; align-items: center; column-gap: 50px; padding-block: 54px; }
   .foot nav { justify-content: flex-end; }
-  .foot .safety { grid-column: 1 / -1; }
+  .foot .safety, .foot .addr { grid-column: 1 / -1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
