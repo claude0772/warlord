@@ -1,0 +1,5 @@
+# Warlord Electric: every public page may be crawled by search engines and AI assistants.
+User-agent: *
+Allow: /
+
+Sitemap: https://warlordelectric.com/sitemap.xml

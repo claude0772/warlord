@@ -273,6 +273,30 @@ body.has-buybar { padding-bottom: 76px; }
   .foot .safety, .foot .addr { grid-column: 1 / -1; }
 }
 
+/* ---------- lead sentence, comparison, questions ---------- */
+.story .lede { font-weight: 400; color: var(--bone); }
+.compare { padding-block: 10px 60px; }
+.compare h2, .faq h2 { font-size: clamp(32px, 7vw, 52px); }
+.compare .intro { margin-top: 14px; color: var(--dust); max-width: 36em; }
+.compare table { width: 100%; border-collapse: collapse; margin-top: 22px; }
+.compare th, .compare td { text-align: left; vertical-align: top; padding: 13px 14px 13px 0; border-bottom: 1px solid var(--rule); }
+.compare thead th { font-weight: 600; font-style: italic; }
+.compare tbody th { width: 26%; font-weight: 400; color: var(--dust); }
+.compare tbody td { font-weight: 500; }
+.faq .wrap { padding-block: 0 64px; }
+.faq dl { margin: 22px 0 0; max-width: 46em; }
+.faq dt { font-weight: 600; font-style: italic; font-size: 20px; line-height: 1.3; padding-top: 18px; border-top: 1px solid var(--rule); }
+.faq dd { margin: 8px 0 18px; color: var(--dust); }
+.faq dd a { color: var(--bone); }
+.pdp .faq { background: var(--earth); }
+@media (min-width: 900px) {
+  .compare { padding-block: 20px 100px; }
+  .faq .wrap { padding-block: 0 100px; }
+}
+@media (max-width: 480px) {
+  .compare th, .compare td { font-size: 15px; padding-right: 10px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
